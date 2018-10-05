@@ -1,11 +1,11 @@
-## 1.git/github pr로 이름적기 실습
+## 1.Git/github PR로 이름적기 실습
 
 - 현정
 - 예은
    * (20161098)
 - 영은
  
-## 2.uftrace 프로젝트 소개
+## 2.Uftrace 프로젝트 소개
 
 
 
