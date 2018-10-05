@@ -31,7 +31,7 @@ rebase를 위해서 upstream을 등록한다.<br/>
 `$ git push origin master`<br/>
   자신의 계정에 들어가서 PR를 날린다. 해당 PR이 회색이 된 것을 볼 수 있다.<br/>
 
-![](https://postfiles.pstatic.net/MjAxODEwMDVfMTM1/MDAxNTM4NzM1Njk0MzM2.OVY1UCE6JtdBr8m1r5ooYFl7DoMDVTa0whx1lLCpql4g.ngLixDMGYzDmSpUPi1VbgSBzdsNgIq8txWk2ijNNauYg.PNG.shj2369/KakaoTalk_20181005_133920026.png?type=w966)
+![](https://blogfiles.pstatic.net/MjAxODEwMDVfMjAz/MDAxNTM4NzM3OTU0NDQ2.JDECPDUlwEL6-_Fu7tMuQzejj8Z6nvP_kZF11GmrzcAg.qLv8SVKUfcPV4r3F38Xq6t3BCUOKf_3YERDCwDgEud0g.PNG.shj2369/a.png)
 
 
 ` $ git fetch upstream master`<br/>
@@ -119,39 +119,22 @@ $ cd tests && gcc -pg s-abc.c && uftrace ./a.out && cat s-abc.c
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfOTYg/MDAxNTM4NzM1Njk0NzE1.qs39CXwV-NTL07ibzMPReYlOGRULT-cO20l-W-sdHmkg.ySP6eXROs33XxLaao_bm2b-aniHSNd5-9lZHF9pFOp4g.PNG.shj2369/KakaoTalk_20181005_192005812.png)
 
 ### ■ uftrace 사용법<br />
+`uftrace live`<br />
+가장 기본 명령이다.<br />
+시간과 함수를 출력한다.<br />
 
--pg만 넣고 돌려보면 그 코드를 돌려볼 수 있다.
-gcc -pg s-abc.c
+`uftrace replay`<br />
+ 호출되는 함수와 걸리는 시간을 한줄씩 볼 수 있다. <br />
+ -D : depth 
+ 
+`uftrace report`
+ total time, self time ,function time 순으로 간단히 나타내준다.
 
-time으로 정렬해서 어느 함수에서 시간이 많이 걸리는지 확인을 할 수 있어 어디서 비효율이 나는지 알 수 있다.<br />
+`uftrace gragh`
+ 특정함수에 대해 그래프로 상세히 알려준다.
 
-self time = 순수하게 메인안에서 코드를 실행하게 걸린 시간, 진짜 걸린시간
-self -s self를 해보면 알수있당~
-self time = 순수하게 진짜 자기 때문에 걸리는 시간
-
-waiting 시간 빼면 select 시간 조금 걸림.
-
-84p -> selftime으로 정렬
-
-graph로 보게되면 반복된 함수가 나왔을때, 그거가 뭔지 추적이 가능하다.
-그리고 걔를 graph처럼 도식화할 수 있다.
-
-ppt115
-nmap은 네트웤을 활용하는 탭
-그래서 커널함수와 매핑이 될 것이다.
-User space, Kernel space가 둘다 나온다.
-
-스케쥴러 함수를 만들어놓고 마지막에 그 스케쥴러 함수가 실행된다.
-이런부분꺼지도 report 왜쓰냐? 통계내고 summary하려고
-그래야 내가 볼때 편하니까..트레이싱해볼 수 있당.!
-ppt123-127
-uftrace 장점 : 주변부까지 같이 볼 수 있다는 점
-
-
-
-여러 명령어를 통해 flow 손쉽게 확인 가능.<br />
-
-
+`uftrace info`
+  uftrace 시스템의 정보를 한 눈에 알아 볼 수 있다.<br />
 
 
 
@@ -162,7 +145,7 @@ uftrace 장점 : 주변부까지 같이 볼 수 있다는 점
 ### ■ uftrace.data.nmap_nmap.org<br />
 
 `$uftrace info`<br />
- 시스템의 정보를 한 눈에 알아 볼 수 있다.<br />
+ uftrace 시스템의 정보를 한 눈에 알아 볼 수 있다.<br />
 
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfODcg/MDAxNTM4NzM1Njk0Nzg3.qamEP7_CXcpRPpQoqsmwn1e9NdxwHEu6RyjNz4QHvF4g.SKy1M2XSg7GE0lym5KzaG4iq9hiWAjPW2ZV4AvCd02cg.PNG.shj2369/KakaoTalk_20181005_192016548.png)
 
@@ -201,3 +184,19 @@ uftrace 장점 : 주변부까지 같이 볼 수 있다는 점
 `$ uftrace replay -F sendConnectScanProbe -D 1 -A sendConnectScanProbe@arg3`<br />
  포트를 찾을 때, 우리가 많이 사용하는 포트부터 찾는 것을 한 눈에 확인할 수 있다.
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfMTUw/MDAxNTM4NzM1Njk1MjE4.HBShLdxK0JmTB8qral_tI_kVDNw281bkurMc66scDgkg.dnYWNzxMhEG2gcrfFYvNWQbhU46Hw_zkMRDn_IV50EMg.PNG.shj2369/KakaoTalk_20181005_192501496.png)
+
+### ■ Chrome 실습
+
+chrome://tracing
+chrome에서 지원하는 tracing을 통해 json 파일을 Load 해봤습니다.
+
+![](https://blogfiles.pstatic.net/MjAxODEwMDVfNDMg/MDAxNTM4NzM1Njk0Njgz.W7JrHzMaNxfjvAu5WOCnIOV0B_m_scYgKVzPfwTrBI8g.-34Mf-7nfSv_DIi_eXhj1-8IiTq3Ay_e5F13zWATr00g.PNG.shj2369/KakaoTalk_20181005_191656987.png)
+---
+##  ๑^ᴗ^๑ 짧은 소감문 ๑^ᴗ^๑
+
+찾아가는 공개 SW 체험캠프 중 uftrace라는 주제를 신청해서 강의를 들었습니다.
+Git, Rebase에 대한 반복적인 연습 덕분에 협업과정의 중요성에 대해 다시 한번 깨닫게 되었습니다.
+uftrace를 처음 접했을 때는 너무 낯설었었지만, 강의를 듣다보니 조금씩 이해가 갔습니다.
+그리고 함수를 하나씩 실행해보며 거슬러 올라간다는 점이 무척 재밌었습니다.
+오늘 강의 정말 감사합니다 :>
+---
