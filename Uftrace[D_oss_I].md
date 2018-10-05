@@ -36,16 +36,14 @@ rebase를 위해서 upstream을 등록한다.<br/>
 오류가 뜬 것을 보고나서 ` notepad README` 를 해서 README 파일열어서 충돌때문에 생긴
 ====이런거나 >>> 이런거 지워준다.<br/>
 ` $ git rebase --continue`<br/>
-- git status를 확인해보면 add가 안된것이 확인된다. 그래서 `git add README`
-   
-<br/>
+- git status를 확인해보면 add가 안된것이 확인된다. 그래서 `git add README`<br/>
 ` $ git rebase --continue`<br/>
 `$ git push origin master --force`  <br/>
 - `--force` : 강제로 push 해주는것<br/>
 - 다른 사람들과 협업 시 에는 주의해서 사용해야함.<br/>
 - 해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
 - `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.<br/>
-### ■ troubleshooting 사례 (ง •̀_•́) ง<br/>
+### ■ troubleshooting 사례 (ง •̀_•́) ง <br/>
 - 오류1 <br />
 //사진추가
 해결방법 <br />
