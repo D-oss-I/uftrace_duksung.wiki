@@ -1,13 +1,22 @@
-## 1.
+## 1.git/github pr로 이름적기 실습
 
 - 현정
 - 예은
    * (20161098)
 - 영은
  
-## 2.
+## 2.uftrace 프로젝트 소개
 
 
 
-## 3.
-
+## 3.uftrace osseu17 실습에 대한 설명(몇가지 case선정해서)
+# h
+## h
+### h
+`pp`
+```c
+#include<stdio.h>
+```
+```py
+print("hello")
+```
