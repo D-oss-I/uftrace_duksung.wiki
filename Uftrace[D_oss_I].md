@@ -17,7 +17,8 @@
  쉽게 말하자면, rebase는 base를 갱신하는 거에만 초점을 맞춰서 한다.<br/>
 rebase는 다른 사람이랑 협업을 할때 주로 자주 접할 수 있는 상황이다. <br/>
 내가 push를 했는데 다른 사람이 먼저 push를 해 base가 바뀐 상황이기 때문에 <br/>
- ` 자신의 commit을 rewind하고 -> base를 교체하고 -> 바뀐 base위에 내 commit을 올린다. `<br/>
+**자신의 commit을 rewind하고 -> base를 교체하고 -> 바뀐 base위에 내 commit을 올린다.**
+<br/>
 
 rebase를 위해서 upstream을 등록한다.<br/>
 ` git remote add upstream https://github.com/D-oss-I/uftrace_duksung.git `
