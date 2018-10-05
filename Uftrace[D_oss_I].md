@@ -44,19 +44,30 @@ rebase를 위해서 upstream을 등록한다.<br/>
 해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
 - `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.<br/>
 ### ■ troubleshooting 사례 <br/>
-branch 만들기(master 브랜치에서 작업을 하다가 작업을 되돌리기에는 너무 힘들지만 다른 브랜치를 만들어서 사용하면 master를 건드리지 않기 때문에 원래 코드의 내용이 손상되지 않는다.
+- 오류1
+//사진추가
+해결방법
+branch를 새로 만든다.
+master 브랜치에서 작업을 하다가 작업을 되돌리기에는 너무 힘들지만 다른 브랜치를 만들어서 사용하면 master를 건드리지 않기 때문에 원래 코드의 내용이 손상되지 않는다. 
+- 오류2.
+DS@A9 MINGW64 ~/git-training-1/pull_reqeust_test/hj
+$ git rebase --abort
+fatal: Unable to read current working directory: No such file or directory
+fatal: Unable to read current working directory: No such file or directory
+
+->  새로운 폴더를 만드는 commit을 날리고 rebase를 하면, 사용자가 그 새로운 폴더 안에서 git rebase upstream/master를 한다면 새로운 폴더 안에 있는 사용자 때문에 되감기가 불가능해서 오류가 생긴다. 
+해결 방법은 
+cd .. 으로 상위폴더로 올라가서 '$git rebase --abort ' 로 rebase를 취소하고
+`git rebase upstream/master` 를 해준다
+- 오류 3
+.git파일이 들어있는 폴더 안에서 clone을 해 또 .git파일이 생성 되면 안된다. 
+해결방법
+.git이 들어있는 폴더를 이동해줬다. 
 
 
-
--실습과정설명 글 및 후기(소감)
-(Push하는방법, Pull Request 방법, rebase을 쓰는이유와 방법 포함)
--troubleshooting 사례 설명 (문제해결사례)
-(다양한 문제상황들 써주시면 더 좋습니다!)
 
 
 ---
-
-
 # uftrace 프로젝트 소개
 
 -uftrace 란?
@@ -83,8 +94,9 @@ cd tests && gcc -pg s-abc.c && ../uftrace ./a.out && cat s-abc.c
 
 
 
+---
 
-3)uftrace osseu17 실습 설명(몇개case)
+# uftrace osseu17 실습 설명(몇개case)
 
 github.com/taeung/uftrace-osseu17
 
@@ -92,7 +104,7 @@ github.com/taeung/uftrace-osseu17
 
 몇개 선택해서 설명해주는 글 작성
 
-
+---
 
 
 
