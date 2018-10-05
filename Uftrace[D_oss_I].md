@@ -65,30 +65,73 @@ cd .. 으로 상위폴더로 올라가서 '$git rebase --abort ' 로 rebase를 �
 .git이 들어있는 폴더를 이동해줬다.  <br />
 
 
-
-
 ---
+
 # uftrace 프로젝트 소개
 
--uftrace 란?
 
--virtualbox + ubuntu server 세팅법
+### ■ uftrace 란?
 
--uftrace 설치방법
-우분투 깔았을 때 처음에 깔아야 하는 것!
-
-sudo apt-get install build-essential git libelf-dev pkg-config
-sudo apt-get update && sudo apt-get -y upgrade
-mkdir git && cd git
-git clone https://github.com/namhyung/uftrace.git
---
-sudo make install
-cd tests && gcc -pg s-abc.c && uftrace ./a.out && cat s-abc.c
-cd tests && gcc -pg s-abc.c && ../uftrace ./a.out && cat s-abc.c
--uftrace 사용법
+한 마디로 정의하자면 user 함수+라이브러리+ kernel 함수를 한 번에 볼 수 있는 오픈 소스 프로젝트이다.<br />
+곳곳에다 printf를 찍지 않아도 되기 때문에 코드를 수정하지 않아도 된다는 강점을 가진다.<br />
+system, library, function을 따로 따로 tracing 가능하다.<br />
+- strace -> system tracing<br />
+- ltrace -> library tracing<br />
+- ftrace -> function tracing<br />
 
 
+### ■ virtualbox + ubuntu server 세팅법<br />
 
+//사진추가
+
+
+### ■ uftrace 설치방법<br />
+
+```
+$ sudo apt-get install build-essential git libelf-dev pkg-config
+$ sudo apt-get update && sudo apt-get -y upgrade
+$ mkdir git && cd git
+$ git clone https://github.com/namhyung/uftrace.git
+$ cd uftrace
+$ sudo make install
+$ cd tests && gcc -pg s-abc.c && uftrace ./a.out && cat s-abc.c
+
+- make install 안했을 경우
+    $ cd tests && gcc -pg s-abc.c && ../uftrace ./a.out && cat s-abc.c
+```  
+//사진추가
+
+### ■ uftrace 사용법<br />
+
+-pg만 넣고 돌려보면 그 코드를 돌려볼 수 있다.
+
+time으로 정렬해서 어느 함수에서 시간이 많이 걸리는지 확인을 할 수 있어 어디서 비효율이 나는지 알 수 있다.<br />
+
+self time = 순수하게 메인안에서 코드를 실행하게 걸린 시간, 진짜 걸린시간
+self -s self를 해보면 알수있당~
+self time = 순수하게 진짜 자기 때문에 걸리는 시간
+
+waiting 시간 빼면 select 시간 조금 걸림.
+
+84p -> selftime으로 정렬
+
+graph로 보게되면 반복된 함수가 나왔을때, 그거가 뭔지 추적이 가능하다.
+그리고 걔를 graph처럼 도식화할 수 있다.
+
+ppt115
+nmap은 네트웤을 활용하는 탭
+그래서 커널함수와 매핑이 될 것이다.
+User space, Kernel space가 둘다 나온다.
+
+스케쥴러 함수를 만들어놓고 마지막에 그 스케쥴러 함수가 실행된다.
+이런부분꺼지도 report 왜쓰냐? 통계내고 summary하려고
+그래야 내가 볼때 편하니까..트레이싱해볼 수 있당.!
+ppt123-127
+uftrace 장점 : 주변부까지 같이 볼 수 있다는 점
+
+
+
+여러 명령어를 통해 flow 손쉽게 확인 가능.<br />
 
 
 
@@ -109,15 +152,5 @@ github.com/taeung/uftrace-osseu17
 
 
 
-# h
-## 후기
-### 소감문
-`pp`
-```c
-#include<stdio.h>
-```
-```py
-print("hello")
-```
 
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfMTU1/MDAxNTM4NzIxNTcwMjM0.WmTF_NlSzlLZqMDlnzDfojoYFkWspWUzgYsuvHX73wEg.DbEKlb5zx5WnvG-AEvmPu2F9AxJvG-Zc1at6X3eWehwg.PNG.shj2369/KakaoTalk_20181005_142329330.png)
