@@ -1,3 +1,4 @@
+---
 # 1.Git/Github PR로 이름쓰기 실습
 ### ■ Git으로하는 첫 PR하는 과정 ٩(•᎑•)✦
 1. D-oss-I를 fork한 후, 해당 레퍼지토리의 내 계정에 들어간다.
@@ -51,6 +52,10 @@ branch 만들기(master 브랜치에서 작업을 하다가 작업을 되돌리�
 (Push하는방법, Pull Request 방법, rebase을 쓰는이유와 방법 포함)
 -troubleshooting 사례 설명 (문제해결사례)
 (다양한 문제상황들 써주시면 더 좋습니다!)
+
+
+---
+
 
 # uftrace 프로젝트 소개
 
