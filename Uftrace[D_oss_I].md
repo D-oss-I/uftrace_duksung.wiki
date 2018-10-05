@@ -104,6 +104,7 @@ $ cd tests && gcc -pg s-abc.c && uftrace ./a.out && cat s-abc.c
 ### ■ uftrace 사용법<br />
 
 -pg만 넣고 돌려보면 그 코드를 돌려볼 수 있다.
+gcc -pg s-abc.c
 
 time으로 정렬해서 어느 함수에서 시간이 많이 걸리는지 확인을 할 수 있어 어디서 비효율이 나는지 알 수 있다.<br />
 
@@ -139,18 +140,35 @@ uftrace 장점 : 주변부까지 같이 볼 수 있다는 점
 
 ---
 
-# uftrace osseu17 실습 설명(몇개case)
+# uftrace osseu17 실습 설명<br />
 
-github.com/taeung/uftrace-osseu17
+### ■ uftrace.data.nmap_nmap.org<br />
 
-접속하고 받을수있는 example중에서
+`$uftrace info`<br />
+ 시스템의 정보를 한 눈에 알아 볼 수 있다.<br />
 
-몇개 선택해서 설명해주는 글 작성
+`$ uftrace replay`<br />
+ 호출되는 함수와 걸리는 시간을 한줄씩 볼 수 있다. <br />
+ 그러나 간단한 코드는 괜찮지만 긴 코드는 가독성이 굉장히 떨어진다.<br />
 
----
+`$ uftrace replay -D 3 -F main`<br />
+ main함수부터 depth가 3인 것들을 필터링해서 보여준다.<br />
+ 내가 원하는 것만 볼 수 있다는 uftrace의 장점을 잘 보여준다.<br />
+
+`$ uftrace report `<br />
+ Total time에 따라 긴 순서대로 출력해준다.
+ 그 함수가 몇 번 call되었는지 출력해주기 때문에 replay보다 훨씬 가독성이 좋다.
+ self time은 온전히 이 함수만 수행된 시간이다.(하지만 waiting time도 포함되어있다.)
+
+`$ uftrace report -s self`<br />
+ -s self를 해주면 waiting time을 없애주기 때문에 정확한 그 함수가 수행된 시간을 알 수 있다.
+ 이렇게 봤더니 길게 수행된 함수 중에서 ultra_scan이 눈에 띈다.
+
+`$ uftrace graph ultra_scan`<br />
+ 그렇기 때문에 ultra_scan에 대해 더 자세히 그래프로 확인한다.
 
 
+### ■uftrace.data.nmap_args
 
-
-
-![](https://blogfiles.pstatic.net/MjAxODEwMDVfMTU1/MDAxNTM4NzIxNTcwMjM0.WmTF_NlSzlLZqMDlnzDfojoYFkWspWUzgYsuvHX73wEg.DbEKlb5zx5WnvG-AEvmPu2F9AxJvG-Zc1at6X3eWehwg.PNG.shj2369/KakaoTalk_20181005_142329330.png)
+`$ uftrace replay -F sendConnectScanProbe -D 1 -A sendConnectScanProbe@arg3`<br />
+ 포트를 찾을 때, 우리가 많이 사용하는 포트부터 찾는 것을 한 눈에 확인할 수 있다.
