@@ -43,7 +43,7 @@ rebase를 위해서 upstream을 등록한다.<br/>
 	    *다른 사람들과 협업 시 에는 주의해서 사용해야함.<br/>
 해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
 - `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.<br/>
-### ■ troubleshooting 사례 <br/>
+### ■ troubleshooting 사례 (ง •̀_•́) ง<br/>
 - 오류1 <br />
 //사진추가
 해결방법 <br />
