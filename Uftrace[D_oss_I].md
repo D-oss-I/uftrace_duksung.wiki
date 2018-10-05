@@ -12,36 +12,36 @@
 8. `git push origin master`
       * push : 현재까지 커밋을 github에 넣는다.
       * push 후 D-oss-I의 자신의 계정으로 들어가 PR을 한다.-> 그리고 관리자가 merge를 해준다.
-- git init : 처음 organization을 만든 사람이 해당 폴더를 초기화 하기 위해 git init을 사용합니다. git clone을 한 사람은 다운받은 폴더 안에 이미 .git폴더가 존재 하므로 git init을 하지 않아도 된다.
+- git init : 처음 organization을 만든 사람이 해당 폴더를 초기화 하기 위해 git init을 사용합니다. <br />git clone을 한 사람은 다운받은 폴더 안에 이미 .git폴더가 존재 하므로 git init을 하지 않아도 된다.
 ### rebase을 쓰는이유와 방법 포함 ٩( 'ω' )و
- 쉽게 말하자면, rebase는 base를 갱신하는 거에만 초점을 맞춰서 한다.
-rebase는 다른 사람이랑 협업을 할때 주로 자주 접할 수 있는 상황이다. 
-내가 push를 했는데 다른 사람이 먼저 push를 해 base가 바뀐 상황이기 때문에 
- ` 자신의 commit을 rewind하고 -> base를 교체하고 -> 바뀐 base위에 내 commit을 올린다. `
+ 쉽게 말하자면, rebase는 base를 갱신하는 거에만 초점을 맞춰서 한다.<br/>
+rebase는 다른 사람이랑 협업을 할때 주로 자주 접할 수 있는 상황이다. <br/>
+내가 push를 했는데 다른 사람이 먼저 push를 해 base가 바뀐 상황이기 때문에 <br/>
+ ` 자신의 commit을 rewind하고 -> base를 교체하고 -> 바뀐 base위에 내 commit을 올린다. `<br/>
 
-rebase를 위해서 upstream을 등록한다.
+rebase를 위해서 upstream을 등록한다.<br/>
 ` git remote add upstream https://github.com/D-oss-I/uftrace_duksung.git `
-
-` $ notepad README`
-`$ git add README`
-`$ git commit -sm "Rebase : shj"`
-`$ git push origin master`
-  자신의 계정에 들어가서 PR를 날린다. 해당 PR이 회색이 된 것을 볼 수 있다.//사진추가
-` $ git fetch upstream master`
-`$ git rebase upstream/master`
+<br/>
+` $ notepad README`<br/>
+`$ git add README`<br/>
+`$ git commit -sm "Rebase : shj"`<br/>
+`$ git push origin master`<br/>
+  자신의 계정에 들어가서 PR를 날린다. 해당 PR이 회색이 된 것을 볼 수 있다.//사진추가<br/>
+` $ git fetch upstream master`<br/>
+`$ git rebase upstream/master`<br/>
 //사진추가
 오류가 뜬 것을 보고나서 ` notepad README` 를 해서 README 파일열어서 충돌때문에 생긴
-====이런거나 >>> 이런거 지워준다.
-` $ git rebase --continue`
- 	*  git status를 확인해보면 add가 안된것이 확인된다. 그래서 `git add README`
-` $ git rebase --continue`
-`$ git push origin master --force`  
-	*  `git push origin master --force `
-	    `--force` : 강제로 push 해주는것
-	    *다른 사람들과 협업 시 에는 주의해서 사용해야함.
-해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	
-- `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.
-### troubleshooting 사례 
+====이런거나 >>> 이런거 지워준다.<br/>
+` $ git rebase --continue`<br/>
+ 	*  git status를 확인해보면 add가 안된것이 확인된다. 그래서 `git add README`<br/>
+` $ git rebase --continue`<br/>
+`$ git push origin master --force`  <br/>
+	*  `git push origin master --force `<br/>
+	    `--force` : 강제로 push 해주는것<br/>
+	    *다른 사람들과 협업 시 에는 주의해서 사용해야함.<br/>
+해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
+- `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.<br/>
+### troubleshooting 사례 <br/>
 branch 만들기(master 브랜치에서 작업을 하다가 작업을 되돌리기에는 너무 힘들지만 다른 브랜치를 만들어서 사용하면 master를 건드리지 않기 때문에 원래 코드의 내용이 손상되지 않는다.
 
 
