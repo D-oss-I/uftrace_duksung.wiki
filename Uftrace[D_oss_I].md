@@ -52,7 +52,7 @@ rebase를 위해서 upstream을 등록한다.<br/>
 ![](https://postfiles.pstatic.net/MjAxODEwMDVfMTUy/MDAxNTM4NzM1Njk0MzI5.d0z7z46Rg4h4tD7gUZlNC-aAtOuJajYM6cmd5D3if0sg.fKae0kcXi5QCcGD1u07jg_ScCFeCzqChw27HfBrAXzEg.PNG.shj2369/KakaoTalk_20181005_142912359.png?type=w966)
 - 해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
 
-![](https://blogfiles.pstatic.net/MjAxODEwMDVfNDkg/MDAxNTM4NzM1Njk0MzM5.7cx2t54fHYhzTfKUMpjp8Amg4V3Ujv4agsRPAMwu1x4g.Yoil8zjbRAH1aqsIa1r2Y7FDCTSHED_U59KNIR1wjeEg.PNG.shj2369/KakaoTalk_20181005_142923067.png)
+![](https://postfiles.pstatic.net/MjAxODEwMDVfMjg1/MDAxNTM4NzM4NzMwMjc1.ZLJ353oV1YYoWzWpnRQdYssCTwOa9_t4YpK78_OBlI8g.p-z83falrpxDtfBMk4e87DYLC6VPi0pnFl0Cl8yNY3Ug.PNG.shj2369/b.png?type=w966)
 
 - `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.<br/>
 ### ■ troubleshooting 사례 (ง •̀_•́) ง <br/>
@@ -191,6 +191,8 @@ chrome://tracing
 chrome에서 지원하는 tracing을 통해 json 파일을 Load 해봤습니다.
 
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfNDMg/MDAxNTM4NzM1Njk0Njgz.W7JrHzMaNxfjvAu5WOCnIOV0B_m_scYgKVzPfwTrBI8g.-34Mf-7nfSv_DIi_eXhj1-8IiTq3Ay_e5F13zWATr00g.PNG.shj2369/KakaoTalk_20181005_191656987.png)
+
+![](https://blogfiles.pstatic.net/MjAxODEwMDVfNzMg/MDAxNTM4NzM1Njk0NzEy.ApRMhA7jKr0ZmwJmDpYUZqzV__Uu79k0qM4wFqa_9jUg.Jgi5nbS51Yvz_wZuIOd1c_Zp7r6HMlm_hCAgbiMk76og.PNG.shj2369/KakaoTalk_20181005_191930926.png)
 ---
 ##  ๑^ᴗ^๑ 짧은 소감문 ๑^ᴗ^๑
 
