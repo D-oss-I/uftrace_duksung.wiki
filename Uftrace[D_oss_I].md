@@ -20,6 +20,5 @@
 ```py
 print("hello")
 ```
-![d](file:///C:/Users/DS/Desktop/d.png)
 
-![](https://blog.naver.com/PostView.nhn?blogId=shj2369&Redirect=View&logNo=221371619160&categoryNo=1&isAfterWrite=true&redirect=View&widgetTypeCall=true&directAccess=false#)
+![](https://blogfiles.pstatic.net/MjAxODEwMDVfMTU1/MDAxNTM4NzIxNTcwMjM0.WmTF_NlSzlLZqMDlnzDfojoYFkWspWUzgYsuvHX73wEg.DbEKlb5zx5WnvG-AEvmPu2F9AxJvG-Zc1at6X3eWehwg.PNG.shj2369/KakaoTalk_20181005_142329330.png)
