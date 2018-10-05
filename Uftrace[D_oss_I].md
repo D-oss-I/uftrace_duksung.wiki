@@ -8,6 +8,7 @@
 5. `cat README`로 README가 잘 수정되었는지 확인한다.
 6. `git add README`
       * add : 커밋할 목록을 추가한다.
+
 7. `git commit -sm "write my name"`
       * commit : 커밋을 만든다.
 8. `git push origin master`
@@ -35,13 +36,14 @@ rebase를 위해서 upstream을 등록한다.<br/>
 오류가 뜬 것을 보고나서 ` notepad README` 를 해서 README 파일열어서 충돌때문에 생긴
 ====이런거나 >>> 이런거 지워준다.<br/>
 ` $ git rebase --continue`<br/>
- 	*  git status를 확인해보면 add가 안된것이 확인된다. 그래서 `git add README`<br/>
+- git status를 확인해보면 add가 안된것이 확인된다. 그래서 `git add README`
+   
+<br/>
 ` $ git rebase --continue`<br/>
 `$ git push origin master --force`  <br/>
-	*  `git push origin master --force `<br/>
-	    `--force` : 강제로 push 해주는것<br/>
-	    *다른 사람들과 협업 시 에는 주의해서 사용해야함.<br/>
-해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
+- `--force` : 강제로 push 해주는것<br/>
+- 다른 사람들과 협업 시 에는 주의해서 사용해야함.<br/>
+- 해당 PR이 회색에서 초록색으로 변한 것을 보게 된다.	<br/>
 - `rebase -i `:되감기에 특화되있다. -> 자기가 원하는 특정 ommit을 수정하고 싶을 때 사용한다.<br/>
 ### ■ troubleshooting 사례 (ง •̀_•́) ง<br/>
 - 오류1 <br />
@@ -50,10 +52,10 @@ rebase를 위해서 upstream을 등록한다.<br/>
 branch를 새로 만든다. <br />
 master 브랜치에서 작업을 하다가 작업을 되돌리기에는 너무 힘들지만 다른 브랜치를 만들어서 사용하면 master를 건드리지 않기 때문에 원래 코드의 내용이 손상되지 않는다.  <br />
 - 오류2. <br />
-DS@A9 MINGW64 ~/git-training-1/pull_reqeust_test/hj <br />
-$ git rebase --abort <br />
-fatal: Unable to read current working directory: No such file or directory <br />
-fatal: Unable to read current working directory: No such file or directory <br />
+> DS@A9 MINGW64 ~/git-training-1/pull_reqeust_test/hj <br />
+> $ git rebase --abort <br />
+> fatal: Unable to read current working directory: No such file or directory <br />
+> fatal: Unable to read current working directory: No such file or directory <br />
 
 ->  새로운 폴더를 만드는 commit을 날리고 rebase를 하면, 사용자가 그 새로운 폴더 안에서 git rebase upstream/master를 한다면 새로운 폴더 안에 있는 사용자 때문에 되감기가 불가능해서 오류가 생긴다.  <br />
 해결 방법 <br /> 
