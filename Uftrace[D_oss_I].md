@@ -116,7 +116,7 @@ $ cd tests && gcc -pg s-abc.c && uftrace ./a.out && cat s-abc.c
 
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfMjY0/MDAxNTM4NzM1Njk0NjY5.JBPb0KcLHENKrjqdkV6C6p6SqHizuX2pO-4rhg5s3gAg.6DbC5-zr01r1O8lnTbyZCLnjTqQZnvOaOQ10gex5jI0g.PNG.shj2369/KakaoTalk_20181005_191930261.png)
 
-![](https://blogfiles.pstatic.net/MjAxODEwMDVfOTYg/MDAxNTM4NzM1Njk0NzE1.qs39CXwV-NTL07ibzMPReYlOGRULT-cO20l-W-sdHmkg.ySP6eXROs33XxLaao_bm2b-aniHSNd5-9lZHF9pFOp4g.PNG.shj2369/KakaoTalk_20181005_192005812.png)
+![](https://blogfiles.pstatic.net/MjAxODEwMDVfMTgw/MDAxNTM4NzM4Nzk2MjAw.RUKkNJbVHz8IwjsYpff3SmdBSuam9sV2LjnIvordMmgg.1bXACpDG1JNUiTUp4cZXsbvmiv4knK8cMyR5a1e3sk0g.PNG.shj2369/c.png)
 
 ### ■ uftrace 사용법<br />
 `uftrace live`<br />
@@ -193,7 +193,7 @@ chrome에서 지원하는 tracing을 통해 json 파일을 Load 해봤습니다.
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfNDMg/MDAxNTM4NzM1Njk0Njgz.W7JrHzMaNxfjvAu5WOCnIOV0B_m_scYgKVzPfwTrBI8g.-34Mf-7nfSv_DIi_eXhj1-8IiTq3Ay_e5F13zWATr00g.PNG.shj2369/KakaoTalk_20181005_191656987.png)
 
 ![](https://blogfiles.pstatic.net/MjAxODEwMDVfNzMg/MDAxNTM4NzM1Njk0NzEy.ApRMhA7jKr0ZmwJmDpYUZqzV__Uu79k0qM4wFqa_9jUg.Jgi5nbS51Yvz_wZuIOd1c_Zp7r6HMlm_hCAgbiMk76og.PNG.shj2369/KakaoTalk_20181005_191930926.png)
----
+<br />
 ##  ๑^ᴗ^๑ 짧은 소감문 ๑^ᴗ^๑
 
 찾아가는 공개 SW 체험캠프 중 uftrace라는 주제를 신청해서 강의를 들었습니다.
@@ -201,4 +201,3 @@ Git, Rebase에 대한 반복적인 연습 덕분에 협업과정의 중요성에
 uftrace를 처음 접했을 때는 너무 낯설었었지만, 강의를 듣다보니 조금씩 이해가 갔습니다.
 그리고 함수를 하나씩 실행해보며 거슬러 올라간다는 점이 무척 재밌었습니다.
 오늘 강의 정말 감사합니다 :>
----
